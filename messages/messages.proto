@@ -1,0 +1,21 @@
+// Data contracts for axiom-official/progress-probe.
+//
+// ADR-182 reference fixture: the smallest unary node that exercises
+// ax.progress() — three deterministic frames emitted MID-execution, then a
+// trivial transform. The e2e asserts the frames' exact kinds/payloads/seq
+// arrive on the run-progress stream BEFORE the node completes.
+
+syntax = "proto3";
+
+package axiom_official.progress_probe;
+
+// ProbeInput carries the text to echo and how long to sleep between frames
+// (milliseconds) so the spec can prove mid-execution delivery without racing.
+message ProbeInput {
+  int32 delay_ms = 1;
+  string text = 2;
+}
+
+message ProbeOutput {
+  string text = 1;
+}

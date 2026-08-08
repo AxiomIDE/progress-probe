@@ -1,0 +1,9 @@
+name: axiom-official/progress-probe
+version: 0.1.0
+language: python
+description: 'ADR-182 reference fixture: a unary node that emits ax.progress() frames mid-execution.'
+nodes:
+    - name: EmitProgress
+      description: Emits three deterministic progress frames (step_started, text_delta, step_completed), then returns the input text upper-cased.
+      input: ProbeInput
+      output: ProbeOutput
